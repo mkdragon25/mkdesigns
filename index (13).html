@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>MK Designs — mkdesigns.art</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ── TOKENS ── */
+:root {
+  --bg:       #060608;
+  --surface:  #0D0D10;
+  --surface2: #131316;
+  --border:   rgba(255,255,255,0.07);
+  --neon:     #00D4A8;
+  --neon-dim: rgba(0,212,168,0.12);
+  --neon-glow:0 0 24px rgba(0,212,168,0.35);
+  --text:     #EBEBEB;
+  --muted:    #555;
+  --muted2:   #888;
+  --display:  'Syne', sans-serif;
+  --body:     'Manrope', sans-serif;
+}
+
+/* ── RESET ── */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--body);cursor:none;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+
+/* ── CURSOR ── */
+#cur{position:fixed;width:8px;height:8px;background:var(--neon);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);opacity:0;transition:transform .15s,opacity .2s;box-shadow:var(--neon-glow)}
+#cur-r{position:fixed;width:32px;height:32px;border:1px solid var(--neon);border-radius:50%;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);opacity:0;transition:opacity .2s}
+
+/* ── NAV ── */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:24px 60px;background:rgba(6,6,8,0.9);backdrop-filter:blur(20px);border-bottom:1px solid var(--border)}
+.nav-logo{font-family:var(--display);font-size:1rem;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--text);cursor:none}
+.nav-logo em{color:var(--neon);font-style:normal}
+.nav-links{display:flex;gap:40px;list-style:none}
+.nav-links a{font-size:.7rem;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);text-decoration:none;cursor:none;transition:color .2s}
+.nav-links a:hover,.nav-links a.active{color:var(--text)}
+.nav-dot{width:4px;height:4px;background:var(--neon);border-radius:50%;display:none;margin-top:2px}
+.nav-links li{display:flex;flex-direction:column;align-items:center;gap:4px}
+.nav-links a.active ~ .nav-dot{display:block}
+
+/* ── SECTIONS ── */
+section{display:none;min-height:100vh;padding-top:89px}
+section.active{display:block;animation:fadeUp .5s cubic-bezier(.22,1,.36,1)}
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+
+/* ── HOME ── */
+#home{display:none;flex-direction:column;padding-top:89px}
+#home.active{display:flex}
+
+.home-hero{
+  flex:1;display:flex;flex-direction:column;justify-content:center;
+  padding:80px 60px 60px;
+  min-height:calc(100vh - 89px);
+  position:relative;overflow:hidden;
+  border-bottom:1px solid var(--border);
+}
+.hero-bg-art{
+  position:absolute;inset:0;
+  display:flex;gap:0;opacity:.08;
+  pointer-events:none;
+  mask-image:linear-gradient(to right, transparent 0%, black 30%, black 70%, transparent 100%);
+  -webkit-mask-image:linear-gradient(to right, transparent 0%, black 30%, black 70%, transparent 100%);
+}
+.hero-strip{
+  flex:1;background-size:cover;background-position:center;
+  filter:grayscale(60%);
+}
+
+.hero-inner{position:relative;z-index:2;max-width:820px}
+.hero-kicker{font-size:.65rem;font-weight:500;letter-spacing:.3em;text-transform:uppercase;color:var(--neon);margin-bottom:32px;display:flex;align-items:center;gap:12px}
+.hero-kicker::before{content:'';display:block;width:32px;height:1px;background:var(--neon)}
+h1{font-family:var(--display);font-size:clamp(3.5rem,8vw,7.5rem);font-weight:800;line-height:.95;letter-spacing:-.01em;color:var(--text);margin-bottom:32px}
+h1 .line-teal{color:var(--neon)}
+.hero-desc{font-size:.95rem;font-weight:300;color:var(--muted2);line-height:1.8;max-width:420px;margin-bottom:48px;letter-spacing:.01em}
+.hero-cta-row{display:flex;gap:16px;align-items:center}
+.btn{font-family:var(--body);font-size:.65rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;padding:14px 32px;cursor:none;text-decoration:none;display:inline-block;transition:all .25s}
+.btn-solid{background:var(--neon);color:#000;border:1px solid var(--neon)}
+.btn-solid:hover{background:transparent;color:var(--neon)}
+.btn-ghost{background:transparent;color:var(--text);border:1px solid var(--border)}
+.btn-ghost:hover{border-color:var(--text)}
+
+.hero-stats-bar{
+  display:flex;align-items:stretch;border-top:1px solid var(--border);
+}
+.stat{
+  flex:1;padding:28px 40px;display:flex;flex-direction:column;gap:6px;
+  border-right:1px solid var(--border);
+}
+.stat:last-child{border-right:none}
+.stat-n{font-family:var(--display);font-size:1.8rem;font-weight:700;color:var(--text)}
+.stat-n span{color:var(--neon)}
+.stat-l{font-size:.6rem;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+
+/* ── NFT SECTION ── */
+#nfts{padding:89px 0 0}
+.section-inner{padding:60px 60px 80px}
+.sec-header{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:56px;padding-bottom:24px;border-bottom:1px solid var(--border)}
+.sec-header-left{}
+.sec-eyebrow{font-size:.6rem;font-weight:600;letter-spacing:.3em;text-transform:uppercase;color:var(--neon);margin-bottom:12px}
+h2{font-family:var(--display);font-size:clamp(2rem,4vw,3.2rem);font-weight:800;letter-spacing:-.01em;color:var(--text)}
+.sec-header-right{font-size:.72rem;color:var(--muted);letter-spacing:.04em;text-align:right;line-height:1.7;max-width:240px}
+
+.nft-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border)}
+.nft-card{
+  background:var(--bg);
+  position:relative;overflow:hidden;aspect-ratio:4/3;
+  text-decoration:none;display:block;cursor:none;
+}
+.nft-card-img{
+  position:absolute;inset:0;
+  background-size:cover;background-position:center;
+  transition:transform .6s cubic-bezier(.22,1,.36,1);
+  filter:brightness(.85);
+}
+.nft-card:hover .nft-card-img{transform:scale(1.04);filter:brightness(1)}
+.nft-card-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(to top,rgba(6,6,8,.95) 0%,rgba(6,6,8,.3) 55%,transparent 100%);
+  display:flex;flex-direction:column;justify-content:flex-end;
+  padding:28px;
+  transition:background .3s;
+}
+.nft-card:hover .nft-card-overlay{background:linear-gradient(to top,rgba(6,6,8,.98) 0%,rgba(6,6,8,.5) 60%,rgba(6,6,8,.1) 100%)}
+.nft-chain{font-size:.55rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--neon);margin-bottom:6px}
+.nft-title{font-family:var(--display);font-size:1.1rem;font-weight:700;color:var(--text);letter-spacing:.01em;margin-bottom:6px;line-height:1.2}
+.nft-sub{font-size:.65rem;color:var(--muted2);letter-spacing:.04em;line-height:1.5;max-height:0;overflow:hidden;transition:max-height .3s ease,opacity .3s;opacity:0}
+.nft-card:hover .nft-sub{max-height:60px;opacity:1}
+.nft-arrow{
+  position:absolute;top:20px;right:20px;
+  width:32px;height:32px;border:1px solid rgba(255,255,255,.15);
+  display:flex;align-items:center;justify-content:center;
+  font-size:.8rem;color:var(--muted);
+  transition:all .25s;opacity:0;
+}
+.nft-card:hover .nft-arrow{opacity:1;border-color:var(--neon);color:var(--neon)}
+
+/* no-image fallback */
+.nft-no-img{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:var(--surface)}
+.nft-no-img span{font-family:var(--display);font-size:2rem;font-weight:800;color:var(--surface2);letter-spacing:.1em}
+
+/* ── METAVERSE ── */
+#meta{padding:89px 0 0}
+.meta-hero{
+  padding:60px 60px 48px;
+  border-bottom:1px solid var(--border);
+  display:grid;grid-template-columns:1fr auto;gap:40px;align-items:end;
+}
+.meta-intro{font-size:.85rem;color:var(--muted2);max-width:480px;line-height:1.8;margin-top:20px}
+.meta-platform-tag{
+  font-size:.6rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase;
+  color:var(--neon);padding:10px 20px;border:1px solid var(--neon-dim);
+  white-space:nowrap;align-self:flex-end;
+}
+
+.meta-list{display:flex;flex-direction:column}
+.meta-item{
+  display:grid;grid-template-columns:56px 1fr auto;align-items:center;gap:32px;
+  padding:28px 60px;border-bottom:1px solid var(--border);
+  text-decoration:none;cursor:none;
+  transition:background .2s;
+  position:relative;overflow:hidden;
+}
+.meta-item::before{
+  content:'';position:absolute;left:0;top:0;bottom:0;width:2px;
+  background:var(--neon);transform:scaleY(0);transform-origin:bottom;
+  transition:transform .3s cubic-bezier(.22,1,.36,1);
+}
+.meta-item:hover::before{transform:scaleY(1)}
+.meta-item:hover{background:var(--neon-dim)}
+
+.meta-num{font-family:var(--display);font-size:.8rem;font-weight:700;color:var(--muted);letter-spacing:.1em}
+.meta-item:hover .meta-num{color:var(--neon)}
+.meta-name{font-family:var(--display);font-size:1.1rem;font-weight:700;color:var(--text);letter-spacing:.01em}
+.meta-platform{font-size:.6rem;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-top:4px}
+.meta-item:hover .meta-name{color:var(--neon)}
+.meta-visit{font-size:.6rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:8px;white-space:nowrap}
+.meta-visit::after{content:'↗';font-size:.9rem;transition:transform .2s}
+.meta-item:hover .meta-visit{color:var(--neon)}
+.meta-item:hover .meta-visit::after{transform:translate(2px,-2px)}
+
+/* ── ABOUT ── */
+#about{padding:89px 0 0}
+.about-grid{
+  display:grid;grid-template-columns:1fr 1fr;
+  min-height:calc(100vh - 89px);
+}
+.about-left{
+  padding:64px 60px;border-right:1px solid var(--border);
+  display:flex;flex-direction:column;gap:48px;
+}
+.about-right{padding:64px 60px;display:flex;flex-direction:column;gap:40px}
+.about-tagline{font-family:var(--display);font-size:clamp(2rem,3.5vw,2.8rem);font-weight:800;letter-spacing:-.01em;line-height:1.1;color:var(--text)}
+.about-tagline em{color:var(--neon);font-style:normal}
+.about-body{display:flex;flex-direction:column;gap:16px}
+.about-body p{font-size:.88rem;font-weight:300;color:var(--muted2);line-height:1.9;letter-spacing:.01em}
+.about-body p strong{color:var(--text);font-weight:500}
+
+.about-disciplines{}
+.disc-label{font-size:.6rem;font-weight:600;letter-spacing:.28em;text-transform:uppercase;color:var(--muted);margin-bottom:20px}
+.disc-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.disc-tag{font-size:.7rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;padding:10px 16px;border:1px solid var(--border);color:var(--muted2);transition:all .2s}
+.disc-tag:hover{border-color:var(--neon);color:var(--neon)}
+
+.about-links-title{font-size:.6rem;font-weight:600;letter-spacing:.28em;text-transform:uppercase;color:var(--muted)}
+.about-link-row{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:16px 0;border-bottom:1px solid var(--border);cursor:none;
+  text-decoration:none;transition:all .2s;
+}
+.about-link-row:first-of-type{border-top:1px solid var(--border)}
+.about-link-name{font-size:.78rem;font-weight:500;color:var(--muted2);letter-spacing:.04em;transition:color .2s}
+.about-link-row:hover .about-link-name{color:var(--neon)}
+.about-link-arr{color:var(--muted);font-size:1rem;transition:all .25s}
+.about-link-row:hover .about-link-arr{color:var(--neon);transform:translate(2px,-2px)}
+
+.about-identity{
+  background:var(--surface);padding:32px;border:1px solid var(--border);
+}
+.ident-label{font-size:.58rem;font-weight:600;letter-spacing:.28em;text-transform:uppercase;color:var(--muted);margin-bottom:16px}
+.ident-name{font-family:var(--display);font-size:2rem;font-weight:800;color:var(--text);letter-spacing:.02em}
+.ident-sub{font-size:.7rem;color:var(--neon);letter-spacing:.12em;margin-top:4px}
+
+/* ── CONTACT ── */
+#contact{padding:89px 0 0}
+.contact-grid{
+  display:grid;grid-template-columns:1fr 1fr;
+  min-height:calc(100vh - 89px);
+}
+.contact-left{
+  padding:64px 60px;border-right:1px solid var(--border);
+  display:flex;flex-direction:column;justify-content:space-between;
+}
+.contact-right{padding:64px 60px}
+.contact-tagline{font-family:var(--display);font-size:clamp(2rem,3vw,2.5rem);font-weight:800;letter-spacing:-.01em;line-height:1.1;color:var(--text);margin-bottom:20px}
+.contact-tagline em{color:var(--neon);font-style:normal}
+.contact-sub{font-size:.85rem;font-weight:300;color:var(--muted2);line-height:1.8;max-width:360px;margin-bottom:48px}
+
+.contact-methods{display:flex;flex-direction:column}
+.c-method{
+  display:flex;align-items:center;gap:20px;
+  padding:20px 0;border-top:1px solid var(--border);
+  text-decoration:none;cursor:none;transition:all .2s;
+}
+.c-method:last-child{border-bottom:1px solid var(--border)}
+.c-icon{width:36px;height:36px;border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:.9rem;flex-shrink:0;transition:all .2s}
+.c-method:hover .c-icon{border-color:var(--neon);box-shadow:0 0 12px rgba(0,212,168,.2)}
+.c-label{font-size:.58rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+.c-val{font-size:.8rem;font-weight:500;color:var(--text);margin-top:2px;transition:color .2s}
+.c-method:hover .c-val{color:var(--neon)}
+
+.contact-form-title{font-family:var(--display);font-size:1rem;font-weight:700;color:var(--text);letter-spacing:.04em;margin-bottom:32px}
+.cf{display:flex;flex-direction:column;gap:20px}
+.cf-group{display:flex;flex-direction:column;gap:8px}
+.cf-label{font-size:.58rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+.cf-input,.cf-textarea{
+  background:var(--surface);border:1px solid var(--border);
+  color:var(--text);font-family:var(--body);font-size:.82rem;
+  padding:13px 16px;outline:none;transition:border-color .2s;cursor:none;
+  font-weight:300;
+}
+.cf-input:focus,.cf-textarea:focus{border-color:var(--neon)}
+.cf-input::placeholder,.cf-textarea::placeholder{color:var(--muted)}
+.cf-textarea{min-height:120px;resize:none;line-height:1.6}
+.cf-submit{
+  font-family:var(--body);font-size:.65rem;font-weight:600;
+  letter-spacing:.2em;text-transform:uppercase;
+  padding:15px 36px;background:var(--neon);color:#000;
+  border:1px solid var(--neon);cursor:none;align-self:flex-start;
+  transition:all .25s;
+}
+.cf-submit:hover{background:transparent;color:var(--neon)}
+
+/* ── FOOTER ── */
+footer{
+  border-top:1px solid var(--border);
+  padding:24px 60px;
+  display:flex;align-items:center;justify-content:space-between;
+}
+.ft-copy{font-size:.6rem;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.ft-logo{font-family:var(--display);font-size:.8rem;font-weight:800;letter-spacing:.2em;color:var(--muted)}
+
+/* ── RESPONSIVE ── */
+@media(max-width:900px){
+  nav{padding:20px 24px}
+  .home-hero,.section-inner,.meta-hero,.about-left,.about-right,.contact-left,.contact-right{padding-left:24px;padding-right:24px}
+  .about-grid,.contact-grid{grid-template-columns:1fr}
+  .about-right{border-top:1px solid var(--border)}
+  .contact-left{border-right:none;border-bottom:1px solid var(--border)}
+  .nft-grid{grid-template-columns:1fr 1fr}
+  .meta-item{grid-template-columns:40px 1fr;padding:20px 24px}
+  .meta-visit{display:none}
+  footer{padding:20px 24px}
+}
+@media(max-width:600px){
+  .nft-grid{grid-template-columns:1fr}
+  .nav-links{gap:18px}
+  h1{font-size:3rem}
+}
+</style>
+</head>
+<body>
+
+<div id="cur"></div>
+<div id="cur-r"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">MK<em>DESIGNS</em></div>
+  <ul class="nav-links">
+    <li><a href="#" class="nav-link active" data-page="home">Home</a><div class="nav-dot"></div></li>
+    <li><a href="#" class="nav-link" data-page="nfts">NFTs</a><div class="nav-dot"></div></li>
+    <li><a href="#" class="nav-link" data-page="meta">Metaverse</a><div class="nav-dot"></div></li>
+    <li><a href="#" class="nav-link" data-page="about">About</a><div class="nav-dot"></div></li>
+    <li><a href="#" class="nav-link" data-page="contact">Contact</a><div class="nav-dot"></div></li>
+  </ul>
+</nav>
+
+<!-- ═══════════════ HOME ═══════════════ -->
+<section id="home">
+  <div class="home-hero">
+    <div class="hero-bg-art">
+      <div class="hero-strip" style="background-image:url('https://i2c.seadn.io/ethereum/de5339c93d7443b888d3ae90e86b80b9/0e60965151a8f95bd90e5a0e0f44db/620e60965151a8f95bd90e5a0e0f44db.jpeg?w=3000')"></div>
+      <div class="hero-strip" style="background-image:url('https://nkkpccsvrejjdaxixjqy.supabase.co/storage/v1/object/public/public/88c4302b-8b87-4eab-bf08-3d84842ff37c/mint-page/054efb10-3c00-41e2-9d6d-310bbcfe805d/73f60510-f007-4620-888e-d714e8d57bb1.png')"></div>
+      <div class="hero-strip" style="background-image:url('https://i2c.seadn.io/polygon/0x20d6b0f7560fe0a353a66f146b4fdc308cca81fc/1b37d7593474cae977dfadcbf0f4bd/901b37d7593474cae977dfadcbf0f4bd.webp?w=3000')"></div>
+    </div>
+    <div class="hero-inner">
+      <div class="hero-kicker">mkdesigns.art — mkdragon.eth</div>
+      <h1>
+        Multidisciplinary<br>
+        <span class="line-teal">Creative Studio.</span>
+      </h1>
+      <p class="hero-desc">NFTs, metaverse builds, digital art, and experimental projects — built on-chain and off.</p>
+      <div class="hero-cta-row">
+        <button class="btn btn-solid nav-link" data-page="nfts">View Collections</button>
+        <button class="btn btn-ghost nav-link" data-page="contact">Get in Touch</button>
+      </div>
+    </div>
+  </div>
+  <div class="hero-stats-bar">
+    <div class="stat"><div class="stat-n"><span>6</span></div><div class="stat-l">NFT Collections</div></div>
+    <div class="stat"><div class="stat-n"><span>5</span></div><div class="stat-l">Metaverse Builds</div></div>
+
+
+  </div>
+  <footer style="border-top:1px solid var(--border)">
+    <div class="ft-copy">© 2025 MK Designs</div>
+    <div class="ft-logo">MKDESIGNS.ART</div>
+  </footer>
+</section>
+
+<!-- ═══════════════ NFTs ═══════════════ -->
+<section id="nfts">
+  <div class="section-inner">
+    <div class="sec-header">
+      <div class="sec-header-left">
+        <div class="sec-eyebrow">Collections</div>
+        <h2>NFT Work</h2>
+      </div>
+      <div class="sec-header-right">Art on Ethereum, Solana, and Polygon — across six collections and multiple platforms.</div>
+    </div>
+  </div>
+
+  <div class="nft-grid">
+
+    <a href="https://opensea.io/collection/mkdesigns" target="_blank" class="nft-card">
+      <div class="nft-card-img" style="background-image:url('https://i2c.seadn.io/ethereum/de5339c93d7443b888d3ae90e86b80b9/0e60965151a8f95bd90e5a0e0f44db/620e60965151a8f95bd90e5a0e0f44db.jpeg?w=3000')"></div>
+      <div class="nft-card-overlay">
+        <div class="nft-chain">Ethereum · OpenSea · 2020</div>
+        <div class="nft-title">MKDesigns OG</div>
+        <div class="nft-sub">35 pieces. Whale to the Moon, The Detonation, GASSED, Junkie Robot, Darkness and Light.</div>
+      </div>
+      <div class="nft-arrow">↗</div>
+    </a>
+
+    <a href="https://opensea.io/collection/mkdesigns-v2" target="_blank" class="nft-card">
+      <div class="nft-card-img" style="background-image:url('https://i2c.seadn.io/polygon/0x20d6b0f7560fe0a353a66f146b4fdc308cca81fc/1b37d7593474cae977dfadcbf0f4bd/901b37d7593474cae977dfadcbf0f4bd.webp?w=3000')"></div>
+      <div class="nft-card-overlay">
+        <div class="nft-chain">Polygon · OpenSea · 2021</div>
+        <div class="nft-title">MKDesigns V2</div>
+        <div class="nft-sub">263 items across 6 unique Nutcracker pieces — heads, shirts, scepters, and special editions.</div>
+      </div>
+      <div class="nft-arrow">↗</div>
+    </a>
+
+    <a href="https://opensea.io/collection/bunchofuckingnumbers" target="_blank" class="nft-card">
+      <div class="nft-no-img"><span>0001</span></div>
+      <div class="nft-card-overlay">
+        <div class="nft-chain">Ethereum · OpenSea · 2023</div>
+        <div class="nft-title">BunchOFuckingNumbers</div>
+        <div class="nft-sub">200-piece generative collection. Bold, raw, unapologetic — numbers as art.</div>
+      </div>
+      <div class="nft-arrow">↗</div>
+    </a>
+
+    <a href="https://mint.nft-inator.com/cIJz4YL4RZT7eoOf" target="_blank" class="nft-card">
+      <div class="nft-card-img" style="background-image:url('https://nkkpccsvrejjdaxixjqy.supabase.co/storage/v1/object/public/public/88c4302b-8b87-4eab-bf08-3d84842ff37c/mint-page/054efb10-3c00-41e2-9d6d-310bbcfe805d/73f60510-f007-4620-888e-d714e8d57bb1.png')"></div>
+      <div class="nft-card-overlay">
+        <div class="nft-chain">Ethereum · NFT-Inator</div>
+        <div class="nft-title">Gridzz</div>
+        <div class="nft-sub">A generative art collection by Mkdragon.eth — grid-based abstractions minted on-chain.</div>
+      </div>
+      <div class="nft-arrow">↗</div>
+    </a>
+
+    <a href="https://exchange.art/series/MKDesigns/nfts" target="_blank" class="nft-card">
+      <div class="nft-no-img"><span>◎</span></div>
+      <div class="nft-card-overlay">
+        <div class="nft-chain">Solana · Exchange.art</div>
+        <div class="nft-title">MKDesigns on Solana</div>
+        <div class="nft-sub">MKDesigns series on Exchange.art — digital art living on the Solana blockchain.</div>
+      </div>
+      <div class="nft-arrow">↗</div>
+    </a>
+
+    <a href="https://zeroone.art/profile/mkdragon" target="_blank" class="nft-card">
+      <div class="nft-no-img"><span>0/1</span></div>
+      <div class="nft-card-overlay">
+        <div class="nft-chain">Solana · ZeroOne.art</div>
+        <div class="nft-title">@mkdragon on ZeroOne</div>
+        <div class="nft-sub">MKDragon's profile on ZeroOne — the cultural distribution engine on Solana.</div>
+      </div>
+      <div class="nft-arrow">↗</div>
+    </a>
+
+    <a href="https://opensea.io/collection/cryptovoxel-wearables?traits=[{%22traitType%22:%22author%22,%22values%22:[%22mkdragon.eth%22]}]" target="_blank" class="nft-card">
+      <div class="nft-no-img"><span>👗</span></div>
+      <div class="nft-card-overlay">
+        <div class="nft-chain">Ethereum · OpenSea · Voxels</div>
+        <div class="nft-title">Voxel Wearables</div>
+        <div class="nft-sub">Avatar wearables by mkdragon.eth — clothing and accessories for the Voxels metaverse.</div>
+      </div>
+      <div class="nft-arrow">↗</div>
+    </a>
+
+    <a href="https://opensea.io/collection/mkdragons-voxel-emporium" target="_blank" class="nft-card">
+      <div class="nft-no-img"><span>🐉</span></div>
+      <div class="nft-card-overlay">
+        <div class="nft-chain">Ethereum · OpenSea · Voxels</div>
+        <div class="nft-title">Megavoxs R Us</div>
+        <div class="nft-sub">MKDragons Voxel Emporium — voxel collectibles and items by mkdragon.eth.</div>
+      </div>
+      <div class="nft-arrow">↗</div>
+    </a>
+
+  </div>
+  <footer><div class="ft-copy">© 2025 MK Designs</div><div class="ft-logo">MKDESIGNS.ART</div></footer>
+</section>
+
+<!-- ═══════════════ METAVERSE ═══════════════ -->
+<section id="meta">
+  <div class="meta-hero">
+    <div>
+      <div class="sec-eyebrow">Virtual Worlds</div>
+      <h2>Metaverse Builds</h2>
+      <p class="meta-intro">Spaces, galleries, and destinations built inside the blockchain metaverse — visit them live in your browser.</p>
+    </div>
+    <div class="meta-platform-tag">Voxels · Manifold · OpenSea</div>
+  </div>
+
+  <div class="meta-list">
+    <a href="https://www.voxels.com/play?coords=N@730W,674S" target="_blank" class="meta-item">
+      <div class="meta-num">01</div>
+      <div>
+        <div class="meta-name">MK Designs Digital HQ</div>
+        <div class="meta-platform">Voxels · N@730W,674S</div>
+      </div>
+      <div class="meta-visit">Visit World</div>
+    </a>
+    <a href="https://manifold.xyz/@mkdragoneth/id/4144142576" target="_blank" class="meta-item">
+      <div class="meta-num">02</div>
+      <div>
+        <div class="meta-name">VR Voxel Gallery</div>
+        <div class="meta-platform">Manifold · MKDRAGON.ETH</div>
+      </div>
+      <div class="meta-visit">Visit Gallery</div>
+    </a>
+    <a href="https://www.voxels.com/play?coords=E@737W,318N" target="_blank" class="meta-item">
+      <div class="meta-num">03</div>
+      <div>
+        <div class="meta-name">Satoshi Cinema</div>
+        <div class="meta-platform">Voxels · E@737W,318N</div>
+      </div>
+      <div class="meta-visit">Enter Cinema</div>
+    </a>
+    <a href="https://www.voxels.com/play?coords=N@795E,529S" target="_blank" class="meta-item">
+      <div class="meta-num">04</div>
+      <div>
+        <div class="meta-name">Voxel Church</div>
+        <div class="meta-platform">Voxels · N@795E,529S</div>
+      </div>
+      <div class="meta-visit">Enter World</div>
+    </a>
+    <a href="https://opensea.io/collection/mkdragons-voxel-emporium" target="_blank" class="meta-item">
+      <div class="meta-num">05</div>
+      <div>
+        <div class="meta-name">MKDragons Voxel Emporium</div>
+        <div class="meta-platform">OpenSea Collection</div>
+      </div>
+      <div class="meta-visit">View Collection</div>
+    </a>
+  </div>
+  <footer><div class="ft-copy">© 2025 MK Designs</div><div class="ft-logo">MKDESIGNS.ART</div></footer>
+</section>
+
+<!-- ═══════════════ ABOUT ═══════════════ -->
+<section id="about">
+  <div class="about-grid">
+    <div class="about-left">
+      <div>
+        <div class="sec-eyebrow">The Studio</div>
+        <div class="about-tagline" style="margin-top:16px">Art without<br><em>boundaries.</em></div>
+      </div>
+      <div class="about-body">
+        <p>I'm <strong>MK — MKDRAGON.ETH</strong> — a multidisciplinary digital artist and builder operating across NFTs, the blockchain metaverse, and experimental creative technology.</p>
+        <p>Since 2020 I've deployed work across <strong>Ethereum, Polygon, and Solana</strong>, built virtual worlds on Voxels, and created collections ranging from one-of-a-kind digital paintings to generative on-chain series.</p>
+        <p>Every project is a new medium, a new language, and a new question worth asking.</p>
+      </div>
+      <div class="about-disciplines">
+        <div class="disc-label">Disciplines</div>
+        <div class="disc-grid">
+          <div class="disc-tag">NFT Art</div>
+          <div class="disc-tag">Metaverse Builds</div>
+          <div class="disc-tag">Generative Art</div>
+          <div class="disc-tag">3D Wearables</div>
+          <div class="disc-tag">Digital Illustration</div>
+          <div class="disc-tag">Product Design</div>
+        </div>
+      </div>
+    </div>
+    <div class="about-right">
+      <div class="about-identity">
+        <div class="ident-label">On-chain Identity</div>
+        <div class="ident-name">MKDRAGON.ETH</div>
+        <div class="ident-sub">mkdesigns.art</div>
+      </div>
+      <div>
+        <div class="about-links-title" style="margin-bottom:0">Links & Platforms</div>
+        <a href="https://opensea.io/collection/mkdesigns" target="_blank" class="about-link-row">
+          <span class="about-link-name">OpenSea — MKDesigns OG</span><span class="about-link-arr">↗</span>
+        </a>
+        <a href="https://opensea.io/collection/mkdesigns-v2" target="_blank" class="about-link-row">
+          <span class="about-link-name">OpenSea — MKDesigns V2</span><span class="about-link-arr">↗</span>
+        </a>
+        <a href="https://opensea.io/collection/bunchofuckingnumbers" target="_blank" class="about-link-row">
+          <span class="about-link-name">OpenSea — BunchOFuckingNumbers</span><span class="about-link-arr">↗</span>
+        </a>
+        <a href="https://exchange.art/series/MKDesigns/nfts" target="_blank" class="about-link-row">
+          <span class="about-link-name">Exchange.art — Solana</span><span class="about-link-arr">↗</span>
+        </a>
+        <a href="https://zeroone.art/profile/mkdragon" target="_blank" class="about-link-row">
+          <span class="about-link-name">ZeroOne.art — @mkdragon</span><span class="about-link-arr">↗</span>
+        </a>
+        <a href="https://mint.nft-inator.com/cIJz4YL4RZT7eoOf" target="_blank" class="about-link-row">
+          <span class="about-link-name">Gridzz — NFT-Inator Mint</span><span class="about-link-arr">↗</span>
+        </a>
+        <a href="https://manifold.xyz/@mkdragoneth/id/4144142576" target="_blank" class="about-link-row">
+          <span class="about-link-name">VR Voxel Gallery — Manifold</span><span class="about-link-arr">↗</span>
+        </a>
+      </div>
+    </div>
+  </div>
+  <footer><div class="ft-copy">© 2025 MK Designs</div><div class="ft-logo">MKDESIGNS.ART</div></footer>
+</section>
+
+<!-- ═══════════════ CONTACT ═══════════════ -->
+<section id="contact">
+  <div class="contact-grid">
+    <div class="contact-left">
+      <div>
+        <div class="sec-eyebrow">Get in Touch</div>
+        <div class="contact-tagline" style="margin-top:16px">Let's build<br><em>something.</em></div>
+        <p class="contact-sub">Open to commissions, collaborations, and conversations. NFT projects, metaverse builds, or something new entirely.</p>
+        <div class="contact-methods">
+          <a href="https://www.linkedin.com/in/matthew-koll/" target="_blank" class="c-method">
+            <div class="c-icon">in</div>
+            <div><div class="c-label">LinkedIn</div><div class="c-val">matthew-koll</div></div>
+          </a>
+          <a href="https://opensea.io/collection/mkdesigns" target="_blank" class="c-method">
+            <div class="c-icon">⬡</div>
+            <div><div class="c-label">OpenSea</div><div class="c-val">opensea.io/mkdesigns</div></div>
+          </a>
+          <a href="https://manifold.xyz/@mkdragoneth" target="_blank" class="c-method">
+            <div class="c-icon">◈</div>
+            <div><div class="c-label">Manifold</div><div class="c-val">@mkdragoneth</div></div>
+          </a>
+        </div>
+      </div>
+      <div></div>
+    </div>
+    <div class="contact-right" style="display:flex;flex-direction:column;justify-content:center;align-items:center;gap:24px;text-align:center;padding:80px 60px">
+      <div style="font-family:var(--display);font-size:clamp(1.5rem,3vw,2.2rem);font-weight:800;color:var(--text);letter-spacing:-.01em;line-height:1.1">Ready to connect?</div>
+      <p style="font-size:.85rem;font-weight:300;color:var(--muted2);line-height:1.8;max-width:280px">Reach out through any of the platforms on the left — always open to collabs, commissions, and conversations.</p>
+    </div>
+  </div>
+  <footer><div class="ft-copy">© 2025 MK Designs</div><div class="ft-logo">MKDESIGNS.ART</div></footer>
+</section>
+
+<script>
+// CURSOR
+const cur = document.getElementById('cur');
+const curR = document.getElementById('cur-r');
+let rx = 0, ry = 0, cx = 0, cy = 0;
+window.addEventListener('mousemove', e => {
+  cx = e.clientX; cy = e.clientY;
+  cur.style.left = cx + 'px'; cur.style.top = cy + 'px';
+  cur.style.opacity = '1'; curR.style.opacity = '0.4';
+});
+(function animR() {
+  rx += (cx - rx) * .15; ry += (cy - ry) * .15;
+  curR.style.left = rx + 'px'; curR.style.top = ry + 'px';
+  requestAnimationFrame(animR);
+})();
+document.querySelectorAll('a,button,.disc-tag').forEach(el => {
+  el.addEventListener('mouseenter', () => { cur.style.transform = 'translate(-50%,-50%) scale(2)'; curR.style.opacity = '0.8'; });
+  el.addEventListener('mouseleave', () => { cur.style.transform = 'translate(-50%,-50%) scale(1)'; curR.style.opacity = '0.4'; });
+});
+
+// NAV
+function showPage(id) {
+  document.querySelectorAll('section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-link').forEach(a => a.classList.remove('active'));
+  const sec = document.getElementById(id);
+  if (sec) { sec.classList.add('active'); window.scrollTo(0,0); }
+  document.querySelectorAll(`.nav-link[data-page="${id}"]`).forEach(a => a.classList.add('active'));
+}
+document.querySelectorAll('[data-page]').forEach(el => {
+  el.addEventListener('click', e => { e.preventDefault(); showPage(el.dataset.page); });
+});
+showPage('home');
+</script>
+</body>
+</html>
